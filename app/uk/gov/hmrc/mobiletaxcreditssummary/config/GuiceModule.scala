@@ -21,7 +21,6 @@ import com.google.inject.name.Names.named
 import com.typesafe.config.Config
 import play.api.{Configuration, Environment}
 import uk.gov.hmrc.auth.core.AuthConnector
-import uk.gov.hmrc.mobiletaxcreditssummary.controllers.api.ApiAccess
 import uk.gov.hmrc.play.bootstrap.auth.DefaultAuthConnector
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
@@ -56,7 +55,9 @@ class GuiceModule(
     bindConfigString("renewalsGracePeriodEndDate", "microservice.renewals.gracePeriodEndDate")
     bindConfigString("renewalsEndViewDate", "microservice.renewals.endViewRenewalsDate")
 
-    bind(classOf[ApiAccess]).toInstance(ApiAccess("PRIVATE"))
+    bind(classOf[String])
+      .annotatedWith(named("api-access"))
+      .toInstance("CONTROLLED")
   }
 
   class DefaultConfig(val config: Config)
